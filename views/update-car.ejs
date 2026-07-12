@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Details</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <h1>Edit Lexus Car Details</h1>
+    <form action="/lexusCars/<%= lexus._id %>?_method=PUT" method="post">
+        <label for="name">Lexus Model: </label>
+        <input value="<%= lexus.name %>" minlength="3" maxlength="20" required type="text" name="name" id="name">
+        <br><br>
+        <label for="color">Car Color: </label>
+        <input value="<%= lexus.color %>" minlength="3" maxlength="10" required type="text" name="color" id="color">
+        <br><br>
+        <label for="carType">Car Type: </label>
+        <select required name="carType" id="carType">
+            <option value="Sports" <%=lexus.carType==='Sports' ? 'selected' : '' %>>Sports</option>
+            <option value="SUV" <%=lexus.carType==='SUV' ? 'selected' : '' %>>SUV</option>
+            <option value="Sedan" <%=lexus.carType==='Sedan' ? 'selected' : '' %>>Sedan</option>
+        </select>
+        <br><br>
+        <label for="year">Model Year: </label>
+        <input value="<%= lexus.year %>" required min="1989" max="2026" type="number" name="year" id="year">
+        <br><br>
+        <label for="price">Car Price: </label>
+        <input value="<%= lexus.price %>" required min="10000" max="300000" type="number" name="price" id="price">
+        <br><br>
+        <label for="isLuxury">Luxury Ride? </label>
+        <input <%=lexus.isLuxury ? 'checked' : '' %> type="checkbox" name="isLuxury" id="isLuxury">
+        <br><br>
+        <button type="submit">Update Details</button>
+    </form>
+
+</body>
+
+</html>

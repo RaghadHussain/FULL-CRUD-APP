@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexus Details</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <a href="/">Back to All Lexus Cars</a>
+    <h1>
+        <%= lexus.name %>
+    </h1>
+    <p>Car Color: <%= lexus.color %>
+    </p>
+    <p>Car Type: <%= lexus.carType %>
+    </p>
+    <p>Model Year: <%= lexus.year %>
+    </p>
+    <p>Car Price: <%= lexus.price %>
+    </p>
+    <% if (lexus.isLuxury) { %>
+        <p>Luxury Ride? Yes of course!</p>
+        <% } else { %>
+            <p>Luxury Ride? Maybe</p>
+            <% } %>
+                <form action="/lexusCars/<%= lexus._id %>/edit" method="get">
+                    <button>Edit Car</button>
+                </form>
+                <br>
+                <form action="/lexusCars/<%= lexus._id %>?_method=DELETE" method="post">
+                    <button>Delete Car</button>
+                </form>
+
+</body>
+
+</html>

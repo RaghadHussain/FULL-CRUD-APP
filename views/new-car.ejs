@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Lexus</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <a href="/">Back to All Lexus Cars</a>
+
+    <h1>Add New Lexus Car</h1>
+    <form action="/lexusCars" method="post">
+        <label for="name">Lexus Model: </label>
+        <input minlength="3" maxlength="20" required type="text" name="name" id="name">
+        <br><br>
+        <label for="color">Car Color: </label>
+        <input minlength="3" maxlength="10" required type="text" name="color" id="color">
+        <br><br>
+        <label for="carType">Car Type: </label>
+        <select required name="carType" id="carType">
+            <option value="" disabled selected>-- Choose Type --</option>
+            <option value="Sports">Sports</option>
+            <option value="SUV">SUV</option>
+            <option value="Sedan">Sedan</option>
+        </select>
+        <br><br>
+        <label for="year">Model Year: </label>
+        <input required min="1989" max="2026" type="number" name="year" id="year">
+        <br><br>
+        <label for="price">Car Price: </label>
+        <input required min="10000" max="300000" type="number" name="price" id="price">
+        <br><br>
+        <label for="isLuxury">Luxury Ride? </label>
+        <input type="checkbox" name="isLuxury" id="isLuxury">
+        <br><br>
+        <button type="submit">Add New Lexus</button>
+    </form>
+
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <a href="/lexusCars/new">Add New Lexus</a>
+
+    <h1>All Lexus Cars</h1>
+    <% for( let oneLexus of Lexuses ) { %>
+        <p>Lexus Model: <%= oneLexus.name %>
+        </p>
+        <a href="/lexusCars/<%=oneLexus._id%>">Show Lexus <%= oneLexus.name %> Details</a>
+        <p id="line"> </p>
+        <% } %>
+
+</body>
+
+</html>
